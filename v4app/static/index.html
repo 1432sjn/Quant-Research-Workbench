@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>模塊協作測試 v4 · 因子研究工作台</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body><div class="shell">
+<aside class="rail"><a class="brand" href="#data"><span class="brand-mark">▥</span><span>因子研究工作台<small>模塊協作測試 v4</small></span></a>
+<p class="nav-label">工作空間</p><nav aria-label="系統"><button data-system="data" class="active"><span>▤</span>數據管理系統</button><button data-system="factor"><span>◈</span>因子分析系統</button></nav>
+<div class="rail-bottom">
+<section id="task-center" class="task-center" aria-label="背景任務狀態" hidden>
+<div id="task-summary" class="task-summary" hidden><span id="task-indicator" class="task-indicator" aria-hidden="true"></span><div class="task-summary-copy"><strong id="task-title"></strong><span id="task-stage"></span><progress id="task-progress" aria-label="目前背景任務進度" hidden></progress></div><button id="task-details" class="quiet small" aria-expanded="false" aria-controls="task-panel">查看任務</button><button id="task-cancel" class="quiet small" hidden>取消任務</button><button id="task-dismiss" class="icon-button" aria-label="隱藏完成任務提示" hidden>×</button></div>
+<section id="task-panel" class="task-panel" aria-labelledby="task-panel-title" hidden><div class="task-panel-head"><div><h2 id="task-panel-title">背景任務</h2><p class="hint">可切換頁面繼續操作；收合面板不會停止任務。</p></div><button id="task-collapse" class="quiet small">收合</button></div><p id="task-connection" class="notice" role="status" hidden></p><div id="task-list"></div></section>
+</section>
+<span class="local-tag">本機工作空間</span><button id="monitor-button" class="monitor-link">Agent 運作狀態 <span>↗</span></button><p>版本固定 · 資料可追溯</p><span class="version">v4.0 / Research workspace</span></div></aside>
+<main><header class="topbar"><div class="breadcrumbs">工作空間 <span>/</span> <strong id="system-name">數據管理系統</strong></div><button class="quiet" id="jobs-button" aria-expanded="false" aria-controls="task-panel">背景任務 <span id="job-count" class="count">0</span></button></header>
+<div id="task-announcement" class="sr-only" role="status" aria-live="polite"></div>
+<p id="sync-status" class="notice" role="status" hidden></p><div id="workspace"></div></main></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" aria-label="關閉">×</button></div><div id="dialog-feedback" role="alert" hidden></div><div id="dialog-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="/assets/app.js"></script></body></html>

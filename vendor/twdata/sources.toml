@@ -1,0 +1,981 @@
+[providers]
+TWSE = { hosts = ["www.twse.com.tw", "mis.twse.com.tw", "doc.twse.com.tw", "openapi.twse.com.tw", "isin.twse.com.tw"], interval = 1, quota = { status = "unpublished", scope = "provider", checked = "2026-11-25", source = "https://www.twse.com.tw/zh/trading/foreign/t86.html" } }
+TPEx = { hosts = ["www.tpex.org.tw", "hist.tpex.org.tw"], interval = 1 }
+MOPS = { hosts = ["mops.twse.com.tw", "mopsov.twse.com.tw"], interval = 1 }
+TDCC = { hosts = ["openapi.tdcc.com.tw", "opendata.tdcc.com.tw", "s.tdcc.com.tw", "www.tdcc.com.tw"], interval = 1 }
+MOEA = { hosts = ["data.gcis.nat.gov.tw", "data.gov.tw"], interval = 1 }
+MOENV = { hosts = ["data.moenv.gov.tw", "data.gov.tw"], interval = 1 }
+
+[inventory_adapters]
+market_day = [
+  "historical:twse_qfii", "historical:twse_borrow", "historical:twse_margin",
+  "historical:twse_daytrade", "historical:twse_odd2", "historical:twse_off", "historical:twse_short",
+  "historical:tpex_insti", "historical:twse_intraday_odd3", "historical:TWSE_TWT54U",
+  "historical:TWSE_TWT47U", "historical:TWSE_TWT43U", "historical:TWSE_TWT44U", "historical:TWSE_TWT38U",
+  "historical:TWSE_TWTASU", "historical:TWSE_BFIB9U",
+  "historical:TWSE_BFIF8U", "historical:TWSE_TIB", "historical:TWSE_TWTAVU",
+]
+
+[inventory_adapters.event_day]
+"historical:twse_reduce4" = "恢復買賣日期"
+
+[verification]
+twse_dividend_decisions = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1101"], response_bytes = 2569727 }
+tpex_dividend_decisions = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1240"], response_bytes = 5126249 }
+twse_director_shortfall = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1225"], response_bytes = 7430 }
+tpex_director_shortfall = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["3122"], response_bytes = 10823 }
+twse_meeting_schedule = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1101"], response_bytes = 520390 }
+tpex_meeting_schedule = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1240"], response_bytes = 437246 }
+twse_meeting_notice = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1101"], response_bytes = 830515 }
+twse_insider_intent = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1558"], response_bytes = 9114 }
+tpex_insider_intent = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["6244"], response_bytes = 716 }
+tpex_insider_untransferred = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["3693"], response_bytes = 957 }
+twse_notice_history = { checked = "2026-11-25", anchor = "2026-11-01", codes = ["3443"], response_bytes = 2284 }
+twse_disposition_snapshot = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["3443"], response_bytes = 21326 }
+tpex_market_controls = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["3629"], response_bytes = 4382 }
+tpex_governance_members = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1268"], response_bytes = 4513 }
+twse_issuer_enforcement = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["6706"], response_bytes = 6780 }
+tpex_issuer_enforcement = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["4416"], response_bytes = 9057 }
+twse_valuation = { checked = "2026-11-25", anchor = "2024-11-01", rows = 21, codes = ["2330"] }
+tpex_valuation_snapshot = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["6488"], response_bytes = 157497 }
+twse_recurring_rank = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["2330", "0050"], response_bytes = 4079 }
+twse_daytrade_restrictions = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["2376"], response_bytes = 1515 }
+tpex_daytrade_restrictions = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["1591"], response_bytes = 1786 }
+tpex_index_members = { checked = "2026-11-25", anchor = "2026-11-25", codes = ["6488"], response_bytes = 140931 }
+twse_financing_auction = { checked = "2026-11-25", anchor = "2026-11-24", codes = ["00651R"], response_bytes = 3014 }
+twse_etf_nav = { checked = "2026-11-25", anchor = "2026-11-01", rows = 17, codes = ["0050"] }
+twse_etf_distribution = { checked = "2026-11-25", anchor = "2024-01-01", rows = 2, codes = ["0050"] }
+twse_etf_profile = { checked = "2026-11-25", anchor = "2026-11-25", rows = 1, codes = ["0050"] }
+twse_event_rights = { checked = "2026-11-25", anchor = "2024-01-01", rows = 1184 }
+twse_event_reduction = { checked = "2026-11-25", anchor = "2024-01-01", rows = 15 }
+twse_event_split = { checked = "2026-11-25", anchor = "2025-01-01", rows = 7 }
+twse_etf_split_notice = { checked = "2026-11-25", anchor = "2026-11-25", rows = 1 }
+tpex_rights_snapshot = { checked = "2026-11-25", anchor = "2026-11-25", rows = 2 }
+tdcc_holding_tiers = { checked = "2026-11-25", anchor = "2026-11-25", rows = 57987 }
+yuanta_etf_holdings = { checked = "2026-11-25", anchor = "2026-11-25", rows = 50, codes = ["0050", "0056"] }
+twse_event_nominal = { checked = "2026-11-25", anchor = "2025-01-01", rows = 4 }
+tpex_event_rights = { checked = "2026-11-25", anchor = "2025-01-01", rows = 1250 }
+tpex_event_reduction = { checked = "2026-11-25", anchor = "2025-01-01", rows = 10 }
+tpex_event_nominal = { checked = "2026-11-25", anchor = "2025-01-01", rows = 1 }
+tpex_event_split = { checked = "2026-11-25", anchor = "2025-01-01", rows = 0, status = "official_no_data" }
+tpex_event_reverse_split = { checked = "2026-11-25", anchor = "2025-01-01", rows = 0, status = "official_no_data" }
+mis_etn_values = { checked = "2026-11-25", anchor = "2026-11-25", rows = 20 }
+mis_etf_values = { checked = "2026-11-25", anchor = "2026-11-25", rows = 367 }
+twse_etn_listed = { checked = "2026-11-25", anchor = "2026-11-25", rows = 14 }
+tpex_etn_listed = { checked = "2026-11-25", anchor = "2026-11-25", rows = 6 }
+twse_etn_ended = { checked = "2026-11-25", anchor = "2026-11-25", rows = 14 }
+tpex_etn_ended = { checked = "2026-11-25", anchor = "2026-11-25", rows = 14 }
+twse_tdr_ratio = { checked = "2026-11-25", anchor = "2026-11-25", rows = 10 }
+twse_tdr_underlying = { checked = "2026-11-25", anchor = "2026-11-25", rows = 10 }
+twse_preferred_terms = { checked = "2026-11-25", anchor = "2026-11-25", rows = 2, codes = ["2882A"] }
+twse_reit_assets = { checked = "2026-11-25", anchor = "2026-11-25", rows = 4, codes = ["01001T"] }
+twse_reit_reports = { checked = "2026-11-25", anchor = "2026-11-25", rows = 5, codes = ["01001T", "01004T"] }
+twse_reit_documents = { checked = "2026-11-25", anchor = "2026-11-25", rows = 31, codes = ["01001T"] }
+twse_reit_latest_pdf = { checked = "2026-11-25", anchor = "2026-11-25", rows = 1, codes = ["01001T"] }
+twse_products = { checked = "2026-11-25", anchor = "2026-11-25", rows = 43671 }
+tpex_products = { checked = "2026-11-25", anchor = "2026-11-25", rows = 14097 }
+twse_innovation_isin = { checked = "2026-11-25", anchor = "2026-11-25", rows = 31 }
+daily_ohlc = { checked = "2026-11-25", anchor = "2024-11-01", codes = ["3711", "0050"] }
+tpex_ohlc = { checked = "2026-11-25", anchor = "2024-11-01", codes = ["6488"], rows = 21 }
+twse_market_day = { checked = "2026-11-25", anchor = "2024-11-29", codes = ["0050"], rows = 1269 }
+twse_close_history = { checked = "2026-11-25", anchor = "2000-01-01", codes = ["2330"], rows = 22 }
+twse_institutional = { checked = "2026-11-25", anchor = "2024-11-29", codes = ["2330"], rows = 1213 }
+"historical:tpex_insti" = { checked = "2026-11-25", anchor = "2024-11-29", codes = ["6488"], rows = 823 }
+twse_revenue_history = { checked = "2026-11-25", anchor = "2024-11-01", codes = ["2454"], rows = 1077 }
+tpex_revenue_history = { checked = "2026-11-25", anchor = "2024-11-01", codes = ["6488"], rows = 886 }
+twse_xbrl = { checked = "2026-11-25", anchor = "2024-07-01", codes = ["2454"], rows = 3924 }
+tpex_xbrl = { checked = "2026-11-25", anchor = "2024-07-01", codes = ["6488"], rows = 2150 }
+twse_calendar = { checked = "2026-11-25", anchor = "2024-11-01", rows = 21 }
+tpex_market_day = { checked = "2026-11-25", anchor = "2024-11-29", rows = 11747 }
+
+[datasets.daily_ohlc]
+catalog_id = "historical:twse_day"
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date={compact}&stockNo={code}&response=json"
+unit = "security_month"
+grain = "day"
+declared_start = "2010-01-04"
+fields = ["開盤價", "最高價", "最低價", "收盤價"]
+price_unit = "TWD/share"
+session = "regular"
+
+[datasets.tpex_ohlc]
+catalog_id = "historical:tpex_day"
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code={code}&date={slash}&response=json"
+unit = "security_month"
+grain = "day"
+declared_start = "1994-01-01"
+fields = ["開盤價", "最高價", "最低價", "收盤價"]
+price_unit = "TWD/share"
+session = "regular"
+
+[datasets.twse_close_history]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_AVG?date={compact}&stockNo={code}&response=json"
+unit = "security_month"
+grain = "day"
+declared_start = "1999-01-05"
+fields = ["收盤價"]
+price_unit = "TWD/share"
+session = "regular"
+
+[datasets.twse_market_day]
+catalog_id = "historical:twse_close"
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={compact}&type=ALLBUT0999&response=json"
+unit = "market_day"
+grain = "day"
+declared_start = "2004-02-11"
+fields = []
+
+[datasets.tpex_market_day]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date={slash}&type=AL&response=json"
+unit = "market_day"
+grain = "day"
+fields = []
+declared_start = "2007-07-02"
+
+[datasets.tpex_institutional_volume]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date={slash}&type=DailyClose&response=json"
+unit = "market_day"
+grain = "day"
+format = "tpex_institutional_volume"
+declared_start = "2007-04-23"
+declaration_url = "https://www.tpex.org.tw/zh-tw/mainboard/trading/info/pricing.html"
+fields = ["成交股數"]
+
+[datasets.tpex_legacy_market_day]
+provider = "TPEx"
+market = "TPEx"
+url = "https://hist.tpex.org.tw/Hist/STOCK/AFTERTRADING/DAILY_CLOSE_QUOTES/RSTA3104_{roc_compact}.HTML"
+unit = "market_day"
+grain = "day"
+declared_start = "2003-08-01"
+declared_end = "2006-12-31"
+format = "legacy_prices"
+suffix = "html"
+fields = []
+
+[datasets.twse_institutional]
+catalog_id = "historical:twse_t86"
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/fund/T86?date={compact}&selectType={scope}&response=json"
+verified_sector_hints = { "2303" = { scope = "24", anchor = "2024-11-29" } }
+unit = "market_day"
+grain = "day"
+declared_start = "2012-05-02"
+declaration_url = "https://www.twse.com.tw/zh/trading/foreign/t86.html"
+fields = []
+
+[datasets.twse_institutional.sector_filters]
+"食品工業" = "02"
+"塑膠工業" = "03"
+"紡織纖維" = "04"
+"電機機械" = "05"
+"電器電纜" = "06"
+"玻璃陶瓷" = "08"
+"造紙工業" = "09"
+"鋼鐵工業" = "10"
+"橡膠工業" = "11"
+"汽車工業" = "12"
+"建材營造" = "14"
+"航運業" = "15"
+"觀光餐旅" = "16"
+"金融保險" = "17"
+"貿易百貨" = "18"
+"綜合" = "19"
+"化學工業" = "21"
+"生技醫療業" = "22"
+"油電燃氣業" = "23"
+"半導體業" = "24"
+"電腦及週邊設備業" = "25"
+"光電業" = "26"
+"通信網路業" = "27"
+"電子零組件業" = "28"
+"電子通路業" = "29"
+"資訊服務業" = "30"
+"其他電子業" = "31"
+"綠能環保" = "35"
+"數位雲端" = "36"
+"運動休閒" = "37"
+"居家生活" = "38"
+
+[datasets.twse_ex_rights]
+catalog_id = "historical:twse_rights"
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={compact}&endDate={compact}&response=json"
+unit = "market_day"
+grain = "day"
+declared_start = "2003-05-05"
+fields = []
+row_date = "資料日期"
+
+[datasets."historical:tpex_insti"]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date={slash}&type=Daily&response=json"
+unit = "market_day"
+grain = "day"
+declared_start = "2007-04-20"
+declaration_url = "https://www.tpex.org.tw/zh-tw/mainboard/trading/major-institutional/detail/day.html"
+raw_kind = "structured"
+fields = []
+
+[datasets.twse_isin]
+provider = "TWSE"
+market = "TWSE"
+url = "https://isin.twse.com.tw/isin/class_main.jsp?Page=&issuetype=1&market=1"
+unit = "snapshot"
+grain = "snapshot"
+format = "isin"
+suffix = "html"
+fields = ["ISIN", "上市日", "CFI"]
+
+[datasets.twse_innovation_isin]
+provider = "TWSE"
+market = "TWSE"
+url = "https://isin.twse.com.tw/isin/class_main.jsp?Page=&market=C"
+unit = "snapshot"
+grain = "snapshot"
+format = "isin"
+suffix = "html"
+fields = ["ISIN", "上市日", "CFI"]
+
+[datasets.tpex_isin]
+provider = "TWSE"
+market = "TPEx"
+url = "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4"
+unit = "snapshot"
+grain = "snapshot"
+format = "isin"
+suffix = "html"
+fields = ["ISIN", "上市日", "CFI"]
+
+[datasets.esb_isin]
+provider = "TWSE"
+market = "ESB"
+url = "https://isin.twse.com.tw/isin/C_public.jsp?strMode=5"
+unit = "snapshot"
+grain = "snapshot"
+format = "isin"
+suffix = "html"
+declared_start = "2002-01-02"
+fields = ["ISIN", "上市日", "CFI"]
+
+[datasets.twse_products]
+provider = "TWSE"
+market = "TWSE"
+url = "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2"
+unit = "snapshot"
+grain = "snapshot"
+format = "isin"
+suffix = "html"
+fields = ["ISIN", "上市日", "CFI", "官方品項"]
+
+[datasets.tpex_products]
+provider = "TWSE"
+market = "TPEx"
+url = "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4"
+unit = "snapshot"
+grain = "snapshot"
+format = "isin"
+suffix = "html"
+fields = ["ISIN", "上市日", "CFI", "官方品項"]
+
+[datasets.twse_delisting]
+catalog_id = "TWSE:/company/suspendListingCsvAndHtml"
+provider = "TWSE"
+market = "TWSE"
+url = "https://openapi.twse.com.tw/v1/company/suspendListingCsvAndHtml"
+unit = "snapshot"
+grain = "snapshot"
+fields = ["Code", "Company", "DelistingDate"]
+
+[datasets.twse_halts]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/afterTrading/TWTAWU?startDate=20111003&endDate={compact}&response=json"
+unit = "snapshot"
+grain = "snapshot"
+fields = ["暫停交易日期", "暫停交易時間", "恢復交易日期", "恢復交易時間"]
+
+[datasets.tpex_delisting]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/company/deListed?response=json&date={year}&paging-offset=0&paging-size=100"
+unit = "market_year"
+grain = "event"
+format = "product_tpex_delisting"
+declared_start = "2000-01-01"
+fields = ["股票代號", "公司名稱", "終止上櫃日期", "終止上櫃原因"]
+
+[datasets.twse_calendar]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={compact}&response=json"
+unit = "market_month"
+grain = "day"
+format = "calendar"
+fields = []
+
+[datasets.tpex_halts]
+catalog_id = "TPEx:/tpex_spendi_history"
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/openapi/v1/tpex_spendi_history"
+unit = "snapshot"
+grain = "snapshot"
+fields = ["DateOfSuspendedTrading", "TimeOfSuspendedTrading", "DateOfResumedTrading", "TimeOfResumedTrading"]
+
+[datasets.twse_revenue_history]
+catalog_id = "MOPS:monthly_and_product_revenue"
+provider = "MOPS"
+market = "TWSE"
+url = "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_{roc}_{month}.html"
+unit = "market_month"
+grain = "month"
+format = "revenue"
+suffix = "html"
+declared_start = "2001-06-01"
+fields = ["當月營收"]
+
+[datasets.tpex_revenue_history]
+provider = "MOPS"
+market = "TPEx"
+url = "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_{roc}_{month}.html"
+unit = "market_month"
+grain = "month"
+format = "revenue"
+suffix = "html"
+declared_start = "2001-06-01"
+fields = ["當月營收"]
+
+[datasets.twse_xbrl]
+catalog_id = "MOPS:financial_statements"
+provider = "MOPS"
+market = "TWSE"
+url = "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID={code}&SYEAR={year}&SSEASON={quarter}&REPORT_ID=C"
+unit = "security_quarter"
+grain = "quarter"
+format = "xbrl"
+suffix = "html"
+declared_start = "2019-01-01"
+fields = ["QName", "context", "unit", "dimensions", "value"]
+
+[datasets.tpex_xbrl]
+provider = "MOPS"
+market = "TPEx"
+url = "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID={code}&SYEAR={year}&SSEASON={quarter}&REPORT_ID=C"
+unit = "security_quarter"
+grain = "quarter"
+format = "xbrl"
+suffix = "html"
+declared_start = "2019-01-01"
+fields = ["QName", "context", "unit", "dimensions", "value"]
+
+[datasets.twse_etf_nav]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/zh/ETFortune/ajaxEtfInfoChart?id={code}&startDate={slash}&endDate={end_slash}&type=fundPric"
+unit = "security_month"
+grain = "day"
+format = "product_nav"
+rolling_months = 36
+fields = ["基金淨值", "折溢價率"]
+
+[datasets.twse_etf_distribution]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/ETF/etfDiv?stkNo={code}&startDate={year}&endDate={year}&response=json"
+unit = "security_year"
+grain = "event"
+format = "product_distribution"
+declared_start = "2005-01-01"
+fields = ["ETF每單位收益分配"]
+
+[datasets.twse_etf_profile]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/zh/ETFortune/etfInfo/{code}"
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_etf_profile"
+fields = ["ETF追蹤指數"]
+
+[datasets.twse_event_rights]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={start_year}&endDate={end_year}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_rights"
+declared_start = "2003-05-05"
+fields = ["除權息參考價", "權息值", "除權息事件參考因子", "REIT交易所除息值"]
+
+[datasets.twse_event_reduction]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate={start_year}&endDate={end_year}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_reduction"
+declared_start = "2011-01-01"
+fields = ["減資恢復買賣參考價", "減資原因", "減資事件參考因子"]
+
+[datasets.twse_event_split]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/split/TWTCAU?startDate={start_year}&endDate={end_year}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_split"
+declared_start = "2024-01-01"
+fields = ["分割恢復買賣參考價", "分割事件參考因子"]
+
+[datasets.twse_etf_split_notice]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/zh/ETFortune/split"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_split_notice"
+fields = ["ETF公告分割比率"]
+
+[datasets.tpex_rights_snapshot]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/openapi/v1/tpex_exright_daily"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_tpex_rights"
+fields = ["上櫃除權息參考價", "上櫃除權息事件參考因子"]
+
+[datasets.tdcc_holding_tiers]
+cross_market = true
+provider = "TDCC"
+market = "TWSE"
+url = "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_tdcc"
+fields = ["集保持股人數", "集保持股股數", "占集保庫存比率"]
+
+[providers.YuantaETF]
+hosts = ["etfapi.yuantaetfs.com"]
+interval = 1
+
+[datasets.yuanta_etf_holdings]
+provider = "YuantaETF"
+market = "TWSE"
+url = "https://etfapi.yuantaetfs.com/ectranslation/api/bridge?APIType=ETFAPI&CompanyName=YUANTAFUNDS&PageName=%2Fproduct%2Fdetail%2F{code}%2Fratio&DeviceId=null&FuncId=PCF%2FDaily&AppName=ETF&Device=3&Platform=ETF&ticker={code}"
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_yuanta_holdings"
+symbols = ["0050", "0056"]
+fields = ["ETF股票持倉數量", "ETF股票持倉權重"]
+
+[datasets.twse_event_nominal]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/change/TWTB8U?startDate={start_year}&endDate={end_year}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_nominal"
+declared_start = "2019-01-01"
+fields = ["變更面額參考價", "變更面額事件參考因子"]
+
+[datasets.tpex_event_rights]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate={start_year_slash}&endDate={end_year_slash}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_tpex_rights_history"
+declared_start = "2008-01-02"
+fields = ["除權息參考價", "權息值", "除權息事件參考因子"]
+
+[datasets.tpex_event_reduction]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/bulletin/revivt?startDate={start_year_slash}&endDate={end_year_slash}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_tpex_reduction"
+declared_start = "2013-01-01"
+fields = ["減資恢復買賣參考價", "減資原因", "減資事件參考因子"]
+
+[datasets.tpex_event_nominal]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgRslt?startDate={start_year_slash}&endDate={end_year_slash}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_tpex_nominal"
+declared_start = "2019-09-09"
+fields = ["變更面額參考價", "變更面額事件參考因子"]
+
+[datasets.tpex_event_split]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/bulletin/etfSplitRslt?startDate={start_year_slash}&endDate={end_year_slash}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_tpex_split"
+event_type = "分割"
+declared_start = "2021-06-01"
+fields = ["分割恢復買賣參考價", "分割事件參考因子"]
+
+[datasets.tpex_event_reverse_split]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/bulletin/etfRvsRslt?startDate={start_year_slash}&endDate={end_year_slash}&response=json"
+unit = "market_year"
+grain = "event"
+format = "product_tpex_split"
+event_type = "反分割"
+declared_start = "2021-06-01"
+fields = ["分割恢復買賣參考價", "分割事件參考因子"]
+
+[datasets.mis_etn_values]
+provider = "TWSE"
+market = "TWSE"
+cross_market = true
+url = "https://mis.twse.com.tw/stock/data/all_etn.txt?lang=zh_tw"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_etn_values"
+fields = ["ETN盤中預估指標價值", "ETN前一營業日指標價值"]
+
+[datasets.mis_etf_values]
+provider = "TWSE"
+market = "TWSE"
+cross_market = true
+url = "https://mis.twse.com.tw/stock/data/all_etf.txt"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_etf_indicative"
+fields = ["ETF盤中預估淨值", "ETF前一營業日淨值", "ETF盤中預估折溢價率"]
+
+[datasets.twse_etn_listed]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/ETN/list?response=json"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_etn_listed"
+fields = ["ETN到期日"]
+
+[datasets.tpex_etn_listed]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/ETN/list?type=listed&response=json"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_etn_listed"
+fields = ["ETN到期日"]
+
+[datasets.twse_etn_ended]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/ETN/expireEnd?response=json"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_etn_ended"
+fields = ["ETN終止交易日", "ETN終止交易原因", "ETN提前強制贖回"]
+
+[datasets.tpex_etn_ended]
+provider = "TPEx"
+market = "TPEx"
+url = "https://www.tpex.org.tw/www/zh-tw/ETN/list?type=delisted&response=json"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_etn_ended"
+fields = ["ETN終止交易日", "ETN終止交易原因", "ETN提前強制贖回"]
+
+[datasets.twse_tdr_ratio]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "snapshot"
+grain = "snapshot"
+format = "product_tdr_ratio"
+fields = ["每單位TDR表彰原股股數", "TDR原股已發行股數"]
+
+[datasets.tpex_tdr_ratio]
+provider = "MOPS"
+market = "TPEx"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "snapshot"
+grain = "snapshot"
+format = "product_tdr_ratio"
+fields = ["每單位TDR表彰原股股數", "TDR原股已發行股數"]
+
+[datasets.twse_tdr_underlying]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "snapshot"
+grain = "snapshot"
+format = "product_tdr_underlying"
+fields = ["TDR原股上市市場及代碼"]
+
+[datasets.tpex_tdr_underlying]
+provider = "MOPS"
+market = "TPEx"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "snapshot"
+grain = "snapshot"
+format = "product_tdr_underlying"
+fields = ["TDR原股上市市場及代碼"]
+
+[datasets.twse_preferred_terms]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_preferred_terms"
+fields = ["特別股股息條款", "特別股累積股利", "特別股發行日期", "特別股轉換權", "特別股開始轉換日期", "特別股可收回", "特別股收回條件"]
+
+[datasets.tpex_preferred_terms]
+provider = "MOPS"
+market = "TPEx"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_preferred_terms"
+fields = ["特別股股息條款", "特別股累積股利", "特別股發行日期", "特別股轉換權", "特別股開始轉換日期", "特別股可收回", "特別股收回條件"]
+
+[datasets.twse_reit_assets]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_reit_assets"
+fields = ["REIT資產名稱", "REIT資產估價原文", "REIT資產取得分類", "REIT資產取得年月", "REIT資產判定依據"]
+
+[datasets.twse_reit_reports]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_reit_reports"
+fields = ["REIT信託公告主旨", "REIT公告每單位現金分配", "除息交易日"]
+
+[datasets.twse_reit_documents]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_reit_documents"
+fields = ["REIT電子書文件類型", "REIT電子書檔案大小"]
+
+[datasets.twse_reit_latest_pdf]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mops.twse.com.tw/mops/api/redirectToOld"
+mops_form = true
+unit = "security_snapshot"
+grain = "snapshot"
+format = "product_reit_latest_pdf"
+fields = ["REIT最近財務報告PDF"]
+
+
+[datasets.twse_valuation]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "historical:twse_per"
+url = "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date={compact}&stockNo={code}&response=json"
+unit = "security_month"
+grain = "day"
+format = "product_valuation"
+declared_start = "2005-09-01"
+coverage_basis = "https://www.twse.com.tw/zh/trading/historical/bwibbu.html"
+fields = ["日期", "殖利率(%)", "股利年度", "本益比", "股價淨值比", "財報年/季"]
+
+[datasets.tpex_valuation_snapshot]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/tpex_mainboard_peratio_analysis"
+url = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_valuation_snapshot"
+fields = ["Date", "SecuritiesCompanyCode", "CompanyName", "PriceEarningRatio", "DividendPerShare", "YieldRatio", "PriceBookRatio"]
+
+[datasets.twse_recurring_rank]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/ETFReport/ETFRank"
+url = "https://openapi.twse.com.tw/v1/ETFReport/ETFRank"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_recurring_rank"
+fields = ["No", "排行類別", "排行名次", "定期定額交易戶數", "STOCKsSecurityCode", "STOCKsName", "STOCKsNumberofTradingAccounts", "ETFsSecurityCode", "ETFsName", "ETFsNumberofTradingAccounts"]
+
+
+[datasets.twse_financing_auction]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "historical:TWSE_BFIB8U"
+url = "https://www.twse.com.tw/rwd/zh/borrow/BFIB8U?startDate={compact}&endDate={compact}&selectType=ALL&response=json"
+unit = "market_day"
+grain = "day"
+format = "product_financing_auction"
+fields = ["標借日期", "證金公司", "標借數量", "最高標借單價", "得標數量", "最低得標單價", "最高得標單價", "不足數量"]
+
+[datasets.twse_daytrade_restrictions]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/exchangeReport/TWTBAU2"
+url = "https://openapi.twse.com.tw/v1/exchangeReport/TWTBAU2"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_daytrade_restrictions"
+fields = ["Code", "Name", "StartDate", "EndDate", "Reason", "暫停先賣後買起日", "暫停先賣後買迄日", "暫停先賣後買原因"]
+
+[datasets.tpex_daytrade_restrictions]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/tpex_intraday_trading_his"
+url = "https://www.tpex.org.tw/openapi/v1/tpex_intraday_trading_his"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_daytrade_restrictions"
+fields = ["Date", "SecuritiesCompanyCode", "CompanyName", "FirstDayToSuspendSellThenBuy", "LastDayToSuspendSellThenBuy", "Reason", "暫停先賣後買起日", "暫停先賣後買迄日", "暫停先賣後買原因"]
+
+[datasets.tpex_index_members]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/tpex_index_consti"
+url = "https://www.tpex.org.tw/openapi/v1/tpex_index_consti"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_index_members"
+fields = ["Date", "SecuritiesCompanyCode", "CompanyName", "Capitals", "ClosePrice", "SecuritiesIndustryCode", "櫃買指數成分"]
+
+
+[datasets.twse_notice_history]
+provider = "TWSE"
+market = "TWSE"
+url = "https://www.twse.com.tw/rwd/zh/announcement/notice?querytype=2&startDate={compact}&endDate={end_compact}&stockNo={code}&response=json"
+unit = "security_month"
+grain = "event"
+format = "product_trading_notice"
+declared_start = "2001-01-01"
+coverage_basis = "https://www.twse.com.tw/zh/announcement/notice.html"
+fields = ["編號", "證券代號", "證券名稱", "累計次數", "注意交易資訊", "日期", "收盤價", "本益比"]
+
+[datasets.twse_disposition_snapshot]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/announcement/punish"
+url = "https://openapi.twse.com.tw/v1/announcement/punish"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_trading_disposition"
+fields = ["Number", "Date", "Code", "Name", "NumberOfAnnouncement", "ReasonsOfDisposition", "DispositionPeriod", "DispositionMeasures", "Detail", "LinkInformation"]
+
+[datasets.tpex_market_controls]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/tpex_cmode"
+url = "https://www.tpex.org.tw/openapi/v1/tpex_cmode"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_tpex_controls"
+fields = ["Date", "SecuritiesCompanyCode", "CompanyName", "AlteredTrading", "PeriodicTrading", "ManagedStock", "MatchingFrequency", "SuspensionOfTrading", "FinancialAnnouncements"]
+
+[datasets.tpex_governance_members]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/tpcgi_constituents"
+url = "https://www.tpex.org.tw/openapi/v1/tpcgi_constituents"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_governance_index"
+fields = ["Date", "SecuritiesCompanyCode", "CompanyName"]
+
+[datasets.twse_issuer_enforcement]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/opendata/t187ap22_L"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap22_L"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_issuer_enforcement"
+fields = ["出表日期", "發函日期", "股票代號", "公司名稱", "違規事由", "違反法規", "裁處情形"]
+
+[datasets.tpex_issuer_enforcement]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/mopsfin_t187ap22_O"
+url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap22_O"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_issuer_enforcement"
+fields = ["Date", "發函日期", "SecuritiesCompanyCode", "CompanyName", "違規事由", "違反法規", "裁處情形"]
+
+
+[datasets.twse_meeting_schedule]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/opendata/t187ap41_L"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap41_L"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_meeting_schedule"
+fields = ["出表日期", "公司代號", "公司名稱", "公司地址", "股東常(臨時)會", "開會日期", "開會地點", "是否改選董監", "聯絡電話", "股務單位", "股務單位電話", "是否採電子投票"]
+
+
+[datasets.tpex_meeting_schedule]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/t187ap41_O"
+url = "https://www.tpex.org.tw/openapi/v1/t187ap41_O"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_meeting_schedule"
+fields = ["出表日期", "公司代號", "公司名稱", "公司地址", "股東常(臨時)會", "開會日期", "開會地點", "是否改選董監", "聯絡電話", "股務單位", "股務單位電話", "是否採電子投票"]
+
+
+[datasets.twse_meeting_notice]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/opendata/t187ap38_L"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap38_L"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_meeting_notice"
+fields = ["出表日期", "公司代號", "公司名稱", "股東常(臨時)會日期-常或臨時", "股東常(臨時)會日期-日期", "停止過戶起訖日期-起", "停止過戶起訖日期-訖", "預擬配發現金(股利)(元/股)-盈餘", "預擬配發現金(股利)(元/股)-法定盈餘公積、資本公積", "預擬配股(元/股)-盈餘", "預擬配股(元/股)-法定盈餘公積、資本公積", "擬現金增資金額(元)", "現金增資認購率(%)", "員工紅利-現金紅利(元)", "員工紅利-股票紅利(股)", "特別股股利(元/股)", "董監酬勞(元)", "公告日期", "公告時間", "種類"]
+
+
+[datasets.twse_insider_intent]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/opendata/t187ap12_L"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap12_L"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_insider_intent"
+fields = ["出表日期", "公司代號", "公司名稱", "申報人身分", "姓名", "預定轉讓方式及股數-轉讓方式", "預定轉讓方式及股數-轉讓股數", "每日於盤中交易最大得轉讓股數", "受讓人", "目前持有股數-自有持股", "目前持有股數-保留運用決定權信託股數", "預定轉讓總股數-自有持股", "預定轉讓總股數-保留運用決定權信託股數", "預定轉讓後持股-自有持股", "預定轉讓後持股-保留運用決定權信託股數", "有效轉讓期間"]
+
+
+[datasets.tpex_insider_intent]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/mopsfin_t187ap12_O"
+url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap12_O"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_insider_intent"
+fields = ["Date", "SecuritiesCompanyCode", "CompanyName", "申請人身分", "姓名", "預定轉讓方式及股數-轉讓方式", "預定轉讓方式及股數-轉讓股數", "每日於盤中交易最大得轉讓股數", "受讓人", "目前持有股數-自有持股", "目前持有股數-保留運用決定權信託股數", "預定轉讓總股數-自有持股", "預定轉讓總股數-保留運用決定權信託股數", "預定轉讓後持股-自有持股", "預定轉讓後持股-保留運用決定權信託股數", "有效轉讓期間"]
+
+
+[datasets.twse_insider_untransferred]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/opendata/t187ap13_L"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap13_L"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_insider_untransferred"
+fields = ["出表日期", "公司代號", "公司名稱", "申報人身分", "姓名", "未轉讓股數-自有持股", "未轉讓股數-保留運用決定權信託股數", "目前持股-自有持股", "目前持股-保留運用決定權信託股數", "原申報預定轉讓股數-自有持股", "原申報預定轉讓股數-保留運用決定權信託股數", "未轉讓理由"]
+
+
+[datasets.tpex_insider_untransferred]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/mopsfin_t187ap13_O"
+url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap13_O"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_insider_untransferred"
+fields = ["Date", "SecuritiesCompanyCode", "CompanyName", "申請人身分", "姓名", "未轉讓股數自有持股", "未轉讓股數保留運用決定權信託股數", "目前持股自有持股", "目前持股保留運用決定權信託股數", "原申報預定轉讓股數自有持股", "原申報預定轉讓股數保留運用決定權信託股數", "未轉讓理由"]
+
+
+[datasets.twse_dividend_decisions]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/opendata/t187ap45_L"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap45_L"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_dividend_decisions"
+fields = ["出表日期", "公司代號", "公司名稱", "決議（擬議）進度", "股利年度", "股利所屬年(季)度", "股利所屬期間", "期別", "董事會（擬議）股利分派日", "股東會日期", "期初未分配盈餘/待彌補虧損(元)", "本期淨利(淨損)(元)", "可分配盈餘(元)", "分配後期末未分配盈餘(元)", "股東配發-盈餘分配之現金股利(元/股)", "股東配發-法定盈餘公積發放之現金(元/股)", "股東配發-資本公積發放之現金(元/股)", "股東配發-股東配發之現金(股利)總金額(元)", "股東配發-盈餘轉增資配股(元/股)", "股東配發-法定盈餘公積轉增資配股(元/股)", "股東配發-資本公積轉增資配股(元/股)", "股東配發-股東配股總股數(股)", "摘錄公司章程-股利分派部分", "備註"]
+
+
+[datasets.tpex_dividend_decisions]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/mopsfin_t187ap39_O"
+url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap39_O"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_dividend_decisions"
+fields = ["出表日期", "公司代號", "公司名稱", "股利年度", "期別", "董事會決議通過股利分派日", "股東會日期配盈餘/待彌補虧損(元)", "期初未分配盈餘/待彌補虧損(元)", "本期淨利(淨損)(元)", "可分配盈餘(元)", "分配後期末未分配盈餘(元)", "股東配發內容-盈餘分配之現金股利(元/股)", "股東配發內容-法定盈餘公積、資本公積發放之現金(元/股)", "股東配發內容-股東配發之現金(股利)總金額(元)", "股東配發內容-盈餘轉增資配股(元/股)", "股東配發內容-法定盈餘公積、資本公積轉增資配股(元/股)", "股東配發內容-股東配股總股數(股)", "董監酬勞(元)", "員工紅利-現金紅利金額(元)H", "員工紅利-股票紅利金額(元)I", "有無全數分派員工股票紅利而股東未配發股票股利之情事", "摘錄公司章程-股利分派部分", "備註", "普通股每股面額"]
+
+
+[datasets.twse_director_shortfall]
+provider = "TWSE"
+market = "TWSE"
+catalog_id = "TWSE:/opendata/t187ap08_L"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap08_L"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_director_shortfall"
+fields = ["出表日期", "公司代號", "公司名稱", "已發行股份總額", "全體董事應持有股數", "全體董事本人實際持有股數", "全體董事法人代表人分戶集保股數", "全體董事保留運用決定權信託股數", "全體董事不足股數", "全體監察人應持有股數", "全體監察人本人實際持有股數", "全體監察人法人代表人分戶集保股數", "全體監察人保留運用決定權信託股數", "全體監察人不足股數", "持股不足已通知其董監"]
+
+
+[datasets.tpex_director_shortfall]
+provider = "TPEx"
+market = "TPEx"
+catalog_id = "TPEx:/mopsfin_t187ap08_O"
+url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap08_O"
+unit = "snapshot"
+grain = "snapshot"
+format = "product_director_shortfall"
+fields = ["出表日期", "公司代號", "公司名稱", "已發行股份總額", "全體董事不包含獨立董事應持有股數", "全體董事不包含獨立董事本人實際持有股數", "全體董事不包含獨立董事法人代表人分戶集保股數", "全體董事不包含獨立董事保留運用決定權信託股數", "全體董事不包含獨立董事不足股數", "全體監察人應持有股數", "全體監察人本人實際持有股數", "全體監察人法人代表人分戶集保股數", "全體監察人保留運用決定權信託股數", "全體監察人不足股數", "持股不足已通知其董監"]
+
+[datasets.twse_historical_industry]
+provider = "MOPS"
+market = "TWSE"
+url = "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_{roc}_{month}_0.html"
+unit = "market_month"
+grain = "month"
+format = "historical_industry"
+suffix = "html"
+fields = []
+
+[datasets.tpex_historical_industry]
+provider = "MOPS"
+market = "TPEx"
+url = "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_{roc}_{month}_0.html"
+unit = "market_month"
+grain = "month"
+format = "historical_industry"
+suffix = "html"
+fields = []

@@ -1,0 +1,91 @@
+import math
+MODE = FACTOR_MODE
+N = WINDOW_LENGTH
+
+def valid(v):
+    return not isinstance(v,bool) and isinstance(v,(int,float)) and math.isfinite(v)
+
+def series(rows,field,positive=False,returns=False):
+    a=[r.get(field) for r in rows]
+    if any(not valid(v) or (positive and v<=0) or (returns and v<=-1) for v in a):
+        return None
+    return a
+
+def product(a):
+    value=1.0
+    for r in a:value*=1+r
+    return value
+
+def r_squared(y,x):
+    n=len(y);p=len(x[0]);ym=sum(y)/n
+    total=sum((v-ym)**2 for v in y)
+    if total<1e-16:return None
+    matrix=[[sum(row[i]*row[j] for row in x) for j in range(p)]+[sum(row[i]*v for row,v in zip(x,y))] for i in range(p)]
+    for col in range(p):
+        pivot=max(range(col,p),key=lambda i:abs(matrix[i][col]))
+        matrix[col],matrix[pivot]=matrix[pivot],matrix[col]
+        divisor=matrix[col][col]
+        if abs(divisor)<1e-12:return None
+        matrix[col]=[v/divisor for v in matrix[col]]
+        for i in range(p):
+            if i!=col:
+                factor=matrix[i][col]
+                matrix[i]=[a-factor*b for a,b in zip(matrix[i],matrix[col])]
+    beta=[matrix[i][-1] for i in range(p)]
+    residual=sum((v-sum(a*b for a,b in zip(row,beta)))**2 for row,v in zip(x,y))
+    return max(0.0,min(1.0,1-residual/total))
+
+def compute(history,parameters):
+    out={sid:None for sid in history}
+    if parameters:return out
+    totals={}
+    if MODE in ('lowbeta','delay'):
+        for rows in history.values():
+            for row in rows[-N:]:
+                r=row.get('adjusted.total_return')
+                if valid(r) and r>-1:
+                    d=row['date'];previous=totals.get(d,(0.0,0));totals[d]=(previous[0]+r,previous[1]+1)
+    for sid,history_rows in history.items():
+        if len(history_rows)<N:continue
+        rows=history_rows[-N:]
+        r=series(rows,'adjusted.total_return',returns=True) if MODE!='volume' else None
+        if MODE!='volume' and r is None:continue
+        value=None
+        if MODE=='momentum':value=product(r[:-21])-1
+        elif MODE=='reversal':value=1-product(r)
+        elif MODE=='lowvol':
+            mean=sum(r)/N;value=-math.sqrt(sum((v-mean)**2 for v in r)/(N-1))
+        elif MODE=='max':value=-max(r)
+        elif MODE=='amihud':
+            amount=series(rows,'trading.amount',positive=True)
+            if amount is not None:value=sum(abs(a)/b for a,b in zip(r,amount))/N*1e8
+        elif MODE=='volume':
+            volume=series(rows,'volume')
+            if volume is not None and all(v>=0 for v in volume):
+                value=(sum(v<volume[-1] for v in volume[:-1])+.5*sum(v==volume[-1] for v in volume[:-1]))/(N-1)
+        elif MODE=='high52':
+            wealth=1.0;peak=1.0
+            for v in r:
+                wealth*=1+v;peak=max(peak,wealth)
+            value=wealth/peak
+        elif MODE=='overnight':
+            opening=series(rows,'raw.open',positive=True);closing=series(rows,'raw.close',positive=True)
+            if opening is not None and closing is not None:
+                value=-sum((1+a)*o/c-1 for a,o,c in zip(r,opening,closing))/N
+        elif MODE in ('lowbeta','delay'):
+            market=[]
+            for row,v in zip(rows,r):
+                total,count=totals.get(row['date'],(0.0,0))
+                if count<21:break
+                market.append((total-v)/(count-1))
+            if len(market)!=N:continue
+            if MODE=='lowbeta':
+                mean=sum(market)/N;variance=sum((v-mean)**2 for v in market)
+                if variance>1e-16:value=-sum((a-sum(r)/N)*(b-mean) for a,b in zip(r,market))/variance
+            else:
+                y=r[4:];x0=[[1.0,market[i]] for i in range(4,N)]
+                x1=[[1.0]+[market[i-j] for j in range(5)] for i in range(4,N)]
+                restricted=r_squared(y,x0);full=r_squared(y,x1)
+                if restricted is not None and full is not None and full>1e-10:value=max(0.0,min(1.0,1-restricted/full))
+        if value is not None and math.isfinite(value):out[sid]=float(value)
+    return out
