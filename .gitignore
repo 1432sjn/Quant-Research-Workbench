@@ -38,6 +38,15 @@ docs/evidence/
 *.jpg
 *.jpeg
 
+# Only the reviewed copies for the first research edition are published.
+!/OpenAssetPricing 既有因子於台股市場的實證分析/第一版修訂稿_研究數據附錄/00_附錄總覽.xlsx
+!/OpenAssetPricing 既有因子於台股市場的實證分析/第一版修訂稿_研究數據附錄/A_報告圖表.xlsx
+!/OpenAssetPricing 既有因子於台股市場的實證分析/第一版修訂稿_研究數據附錄/B_主要期限.xlsx
+!/OpenAssetPricing 既有因子於台股市場的實證分析/第一版修訂稿_研究數據附錄/C_因子與日曆.xlsx
+!/OpenAssetPricing 既有因子於台股市場的實證分析/第一版修訂稿_研究數據附錄/D_補充檢驗.xlsx
+!/OpenAssetPricing 既有因子於台股市場的實證分析/第一版修訂稿_研究數據附錄/臺灣股票市場之大規模預測因子實證研究_第一版修訂稿.pdf
+!/OpenAssetPricing 既有因子於台股市場的實證分析/第一版修訂稿_研究數據附錄/臺灣股票市場之大規模預測因子實證研究_第一版修訂稿.docx
+
 # Tooling
 .venv/
 .uv-cache/
