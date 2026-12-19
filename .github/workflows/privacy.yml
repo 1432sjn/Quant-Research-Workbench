@@ -10,4 +10,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/check_release_privacy.py
+      - run: python .github/check_release_privacy.py
+      - name: Verify the published factor results
+        run: python "OpenAssetPricing 既有因子於台股市場的實證分析/verify.py"
